@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jailbreak SCENE // PS5 & PS4 Host</title>
+<style>
+  :root {
+    --bg: #030305; --panel: #0a0b10; --panel-hover: #12141e;
+    --border: #1b1f2e; --accent: #00f0ff; --purple: #a855f7;
+    --green: #10b981; --amber: #f59e0b; --text: #f8fafc; --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 42px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 15px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--border); margin-bottom: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo-box {
+    width: 46px; height: 46px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px; color: #000;
+  }
+  .brand h1 { margin: 0; font-size: 28px; font-weight: 900; text-transform: uppercase; }
+  .brand h1 span { color: var(--accent); }
+  .status-pills { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .pill-cyan { border-color: var(--accent); color: var(--accent); }
+  .pill-green { border-color: var(--green); color: #6ee7b7; }
+  .nav { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+  .nav-btn {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 11px 20px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .nav-btn:hover, .nav-btn:focus, .nav-btn.active {
+    background: var(--panel-hover); color: var(--accent); border-color: var(--accent); outline: none;
+  }
+  .hero {
+    background: #0c0f17; border: 1px solid var(--accent); border-radius: 14px;
+    padding: 24px 28px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 18px; margin-bottom: 22px;
+  }
+  .btn-launch {
+    background: var(--accent); color: #000; border: 2px solid var(--accent);
+    padding: 13px 28px; font-size: 16px; font-weight: 800; border-radius: 8px; cursor: pointer;
+  }
+  .btn-launch:hover, .btn-launch:focus { background: #fff; border-color: #fff; outline: none; }
+  .url-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .url-input {
+    flex: 1; min-width: 240px; background: #020204; border: 1px solid #2a3045;
+    color: var(--accent); padding: 13px 16px; border-radius: 8px; font-size: 16px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-bottom: 20px; }
+  .card, .payload-btn {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; color: var(--text); text-align: left; font-size: 15px;
+  }
+  .payload-btn { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; }
+  .payload-btn:hover, .payload-btn:focus { border-color: var(--accent); background: var(--panel-hover); outline: none; }
+  .badge { padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 800; }
+  .b-green { background: rgba(16,185,129,0.2); color: #34d399; }
+  .b-amber { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .b-purple { background: rgba(168,85,247,0.2); color: #c084fc; }
+  .terminal {
+    background: #010102; border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 13px 16px; font-family: Consolas, monospace; font-size: 13px; color: var(--accent);
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo-box">JS</div>
+      <h1>Jailbreak <span>SCENE</span></h1>
+    </div>
+    <div class="status-pills">
+      <div class="pill pill-green">Sony Updates Blocked</div>
+      <div class="pill pill-cyan" id="fw-badge">Scanning...</div>
+      <div class="pill" id="timer-pill">Safe Uptime: 00:00</div>
+      <button class="pill" id="sound-btn" onclick="toggleSound()" style="cursor:pointer;color:#fff;">SFX: ON</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="openTab('tab-webkit', this)">WebKit & Payloads</button>
+    <button class="nav-btn" onclick="openTab('tab-loader', this)">URL Launcher</button>
+    <button class="nav-btn" onclick="openTab('tab-tracker', this)">Jailbreak Tracker</button>
+    <button class="nav-btn" onclick="openTab('tab-debug', this)">Debug UI</button>
+  </div>
+
+  <div id="tab-webkit">
+    <div class="hero">
+      <div>
+        <strong style="font-size:21px;">Galberik 2.0 Userland WebKit (FW 13.60 – 14.42)</strong>
+        <p style="color:#94a3b8;margin:5px 0 0 0;">Offline DNS Shield active • Sony update servers blocked while waiting for KEX</p>
+      </div>
+      <button class="btn-launch" onclick="triggerWebkit()">Launch WebKit</button>
+    </div>
+    <div class="grid">
+      <button class="payload-btn" onclick="logMsg('etaHEN AIO: Locked — Waiting for 13.60–14.42 Kernel Exploit.')">
+        <span>etaHEN AIO</span><span class="badge b-amber">WAIT FOR KEX</span>
+      </button>
+      <button class="payload-btn" onclick="logMsg('kstuff Toggle: Locked — Requires Kernel Read/Write.')">
+        <span>kstuff FPKG Enabler</span><span class="badge b-amber">WAIT FOR KEX</span>
+      </button>
+      <button class="payload-btn" onclick="logMsg('Offline Shield: Active via FakeDNS! All Sony update domains blocked.')">
+        <span>Verify Update Blocker</span><span class="badge b-green">ACTIVE</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="tab-loader" class="hidden">
+    <div class="card">
+      <strong style="font-size:18px;">Custom Website & URL Launcher</strong>
+      <p style="color:#94a3b8;font-size:14px;">Type any website address below to open it in your PS5 browser.</p>
+      <div class="url-row">
+        <input type="text" id="custom-url" class="url-input" placeholder="Enter URL..." value="https://">
+        <button class="btn-launch" onclick="launchCustomUrl()">OPEN URL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-tracker" class="hidden">
+    <div class="grid">
+      <div class="card">
+        <span class="badge b-green">RELEASED</span>
+        <h3>PS5 FW 1.00 – 5.50</h3>
+        <p style="color:#94a3b8;">Full WebKit + Kernel Jailbreak, Debug Settings & Homebrew.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-green">RELEASED</span>
+        <h3>PS5 FW 6.00 – 7.61</h3>
+        <p style="color:#94a3b8;">Full BD-JB / Lua + Kernel Jailbreak with etaHEN & kstuff.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-purple">USERLAND ONLY</span>
+        <h3>PS5 FW 13.60 – 14.42</h3>
+        <p style="color:#94a3b8;">Galberik 2.0 WebKit active! Kernel unreleased — keep DNS active & stay offline.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-debug" class="hidden">
+    <div class="grid">
+      <button class="payload-btn" onclick="toggleOpt(this)"><span>Game → Package Installer</span><span style="color:var(--accent)">Ready</span></button>
+      <button class="payload-btn" onclick="toggleOpt(this)"><span>Enable UART Output</span><span style="color:var(--accent)">Off</span></button>
+      <button class="payload-btn" onclick="toggleOpt(this)"><span>System Update Server</span><span style="color:var(--green)">Blocked</span></button>
+    </div>
+  </div>
+
+  <div class="terminal" id="console-log">[Jailbreak SCENE] Ready. Sony update servers blocked via FakeDNS.</div>
+  <script src="app.js"></script>
+</body>
+</html>
